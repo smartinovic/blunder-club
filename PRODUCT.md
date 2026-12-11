@@ -86,12 +86,14 @@ would judge it as a product, written down so the questions stay concrete:
   substitute.
 - **Ops before real users:** a production Clerk instance on a custom domain,
   monitoring beyond the in-app error log, and a backup/restore story for
-  Postgres. Shipped already: per-user rate limits, a per-user cap on stored
-  games, the in-app error log, data export, deletion, and a privacy page.
+  Postgres. Shipped already: per-user rate limits on sync and linking, a
+  per-user cap on stored games, the in-app error log, data export, deletion,
+  and a privacy page.
 
 ## Status & horizon
 
-Shipped: everything above, live in production. Auth is a Clerk dev instance
+Shipped: the features above, live in production; the ops items above are
+still open. Auth is a Clerk dev instance
 (fine for personal use; production instance needs a custom domain). Known
 next candidates: LLM tagging for `unclassified` blunders, per-user engine
 depth settings, and feeding opening deviations into the Plan.

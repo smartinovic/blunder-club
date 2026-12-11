@@ -10,8 +10,8 @@ actual weaknesses.
 ## Architecture
 
 - **Next.js 16** (App Router, Turbopack) on Vercel
-- **Clerk** — auth (`src/proxy.ts` protects everything except the landing page
-  and the engine assets)
+- **Clerk** — auth (`src/proxy.ts` requires sign-in for the app pages and every
+  API route; the landing, method, credits and privacy pages are public)
 - **Postgres + Drizzle** — games, blunders, SRS state, plans
   (`src/lib/schema.ts`); Neon in production, Docker Postgres locally
 - **Stockfish 18 WASM** (lite single-thread build in `public/engine/`) runs in
@@ -47,8 +47,8 @@ actual weaknesses.
   per-cycle accuracy and time tracked (`drills` table).
 - **Limits** — every API route is scoped to the signed-in user; sync and
   account linking are rate-limited per user, and each user keeps at most
-  4,000 stored games (`MAX_STORED_GAMES`), so no single account can fill the
-  shared database.
+  4,000 stored games (`MAX_STORED_GAMES`). Training results and drill
+  sessions are not capped or rate-limited yet.
 
 ## Local development
 
