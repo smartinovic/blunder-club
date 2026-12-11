@@ -1,0 +1,25 @@
+Chess engine in this folder
+===========================
+
+stockfish-18-lite-single.js and stockfish-18-lite-single.wasm are the
+unmodified "lite single-threaded" WebAssembly build of Stockfish 18 from the
+stockfish npm package, version 18.0.8 (stockfish.js by Nathan Rugg), which is
+based on Stockfish by the Stockfish developers.
+
+Licence: GNU General Public License, version 3. Full text: COPYING.txt in
+this folder, or https://www.gnu.org/licenses/gpl-3.0.html
+
+Corresponding source (engine C++ source, the Emscripten build script
+build.js, and everything needed to rebuild these two files), at the exact
+commit published as 18.0.8:
+
+  https://github.com/nmrugg/stockfish.js/tree/93c994592dcf3b4b21052ab925e9b534df9c0918
+
+Download as an archive:
+
+  https://github.com/nmrugg/stockfish.js/archive/93c994592dcf3b4b21052ab925e9b534df9c0918.zip
+
+Upstream Stockfish project: https://github.com/official-stockfish/Stockfish
+
+This site runs the engine in your browser as a separate Web Worker and talks
+to it only through the UCI text protocol.

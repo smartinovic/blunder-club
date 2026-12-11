@@ -1,0 +1,26 @@
+name: CI
+
+# Pushing to main deploys straight to production. Vercel's build runs lint and
+# the unit tests (vercel.json) and keeps the last good build if they fail; this
+# job adds the typecheck and gives the same signal on pull requests.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # No `version:` — it conflicts with `packageManager` in package.json,
+      # which the action reads instead. Pinning both fails the job outright.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm lint
+      - run: pnpm test

@@ -1,0 +1,1 @@
+ALTER TABLE "fundamentals" ADD COLUMN IF NOT EXISTS "last_attempt_at" timestamp with time zone;
